@@ -14,9 +14,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+
       - name: Extract project
-        run: unzip AetherisAndroid_Starter.zip -d .
-        
+        run: |
+          unzip -o AetherisAndroid_Starter.zip -d AetherisAndroid
+          status=$?
+          if [ "$status" -gt 1 ]; then exit "$status"; fi
+          
+
       - name: Setup Java
         uses: actions/setup-java@v5
         with:
