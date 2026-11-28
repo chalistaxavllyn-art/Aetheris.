@@ -15,16 +15,18 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Extract project
-        run: unzip -o AetherisAndroid_Starter.zip -d .
-
+        run: unzip AetherisAndroid_Starter.zip -d .
+        
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
 
       - name: Install Android SDK
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
